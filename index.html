@@ -29,12 +29,20 @@
   }
   a { color:inherit; text-decoration:none; }
   button { font:inherit; cursor:pointer; border:none; background:none; color:inherit; }
-  img { display:block; max-width:100%; }
   .container { max-width:1100px; margin:0 auto; padding:0 24px; }
   section { padding:100px 0; }
   .head { margin-bottom:44px; }
   .title { font-size:clamp(1.9rem, 4vw, 2.6rem); font-weight:700; letter-spacing:-.02em; line-height:1.15; }
   .sub { color:var(--w70); margin-top:10px; font-size:1rem; }
+
+  /* EFEITO AO TOCAR OU SEGURAR */
+  .btn, .card, .fbtn, .tab, .faq-q, .menu-btn {
+    -webkit-touch-callout:none; -webkit-user-select:none; user-select:none;
+    transition:transform .15s var(--ease), opacity .15s, background .2s, border-color .2s;
+  }
+  .btn:active, .fbtn:active, .tab:active, .menu-btn:active { transform:scale(.96); opacity:.8; }
+  .card:active { transform:scale(.985); border-color:var(--w45); }
+  .faq-q:active { background:rgba(255,255,255,.03); }
 
   /* BOTÕES */
   .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 24px; border-radius:999px; font-weight:600; font-size:14px; border:1px solid transparent; transition:opacity .2s, border-color .2s; white-space:nowrap; }
@@ -46,19 +54,11 @@
   .btn-sm { padding:9px 18px; font-size:13px; }
   .btn-block { width:100%; }
 
-  /* EFEITO AO TOCAR OU SEGURAR */
-  .btn, .card, .fbtn, .tab, .faq-q, .menu-btn {
-    -webkit-touch-callout:none; -webkit-user-select:none; user-select:none;
-    transition:transform .15s var(--ease), opacity .15s, background .2s, border-color .2s;
-  }
-  .btn:active, .fbtn:active, .tab:active, .menu-btn:active { transform:scale(.96); opacity:.8; }
-  .card:active { transform:scale(.985); border-color:var(--w45); }
-  .faq-q:active { background:rgba(255,255,255,.03); }
-
   /* LOGO */
-  .logo { display:flex; align-items:center; gap:10px; font-weight:700; font-size:16px; letter-spacing:-.01em; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:700; font-size:16px; letter-spacing:.02em; }
   .logo-img { width:30px; height:30px; border-radius:8px; object-fit:cover; }
   .logo-img.broken { display:none; }
+  .hero-logo { width:72px; height:72px; border-radius:18px; margin-bottom:28px; }
 
   /* NAVBAR */
   .nav { position:fixed; top:0; left:0; right:0; z-index:100; border-bottom:1px solid transparent; transition:background .3s, border-color .3s; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
@@ -77,7 +77,6 @@
 
   /* HERO */
   .hero { padding:140px 0 90px; }
-  .hero-logo { width:72px; height:72px; border-radius:18px; margin-bottom:28px; }
   .hero h1 { font-size:clamp(2.8rem, 7vw, 4.6rem); font-weight:700; letter-spacing:-.03em; line-height:1.05; }
   .hero p { color:var(--w70); font-size:clamp(1rem, 2vw, 1.15rem); max-width:520px; margin:22px 0 36px; }
   .hero-actions { display:flex; gap:12px; flex-wrap:wrap; }
@@ -90,21 +89,19 @@
   .search input::placeholder { color:var(--w45); }
   .search input:focus { border-color:var(--w45); }
   .filters { display:flex; gap:8px; flex-wrap:wrap; }
-  .fbtn { padding:8px 14px; border-radius:999px; font-size:13px; font-weight:500; color:var(--w70); border:1px solid var(--border); transition:all .2s; }
+  .fbtn { padding:8px 14px; border-radius:999px; font-size:13px; font-weight:500; color:var(--w70); border:1px solid var(--border); }
   .fbtn:hover { color:var(--white); }
   .fbtn.active { background:var(--white); color:#000; border-color:var(--white); }
   .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:14px; }
   .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:16px; transition:border-color .2s; }
   .card:hover { border-color:var(--w45); }
   .card.hidden { display:none; }
-  .card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
-  .card-name { font-size:16px; font-weight:600; }
+  .card-name { font-size:17px; font-weight:600; }
   .card-plat { font-size:12px; color:var(--w45); margin-top:2px; }
+  .tag-row { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
   .tag { font-size:11px; font-weight:600; padding:4px 9px; border-radius:6px; border:1px solid var(--border); color:var(--w70); white-space:nowrap; }
-  .tag.patched { color:#EF4444; border-color:rgba(239,68,68,.35); }
-  .tag-row { display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
+  .tag.solid { background:var(--white); color:#000; border-color:var(--white); }
   .card .btn { margin-top:auto; }
-  .group-title { font-size:13px; font-weight:600; color:var(--w45); text-transform:uppercase; letter-spacing:.08em; margin:40px 0 16px; }
   .count { font-size:13px; color:var(--w45); margin-bottom:18px; }
   .empty { display:none; padding:40px; text-align:center; color:var(--w45); border:1px dashed var(--border); border-radius:14px; }
   .empty.show { display:block; }
@@ -207,7 +204,7 @@
   <div class="container">
     <div class="head fade">
       <h2 class="title">Executores</h2>
-      <p class="sub">Clique em qualquer um para pegar no Discord oficial.</p>
+      <p class="sub">Clique em qualquer um para baixar.</p>
     </div>
 
     <div class="tools fade">
@@ -216,6 +213,7 @@
       </div>
       <div class="filters" id="execFilters">
         <button class="fbtn active" data-f="todos">Todos</button>
+        <button class="fbtn" data-f="exclusivo">Exclusivos</button>
         <button class="fbtn" data-f="mobile">Mobile</button>
         <button class="fbtn" data-f="pc">PC</button>
       </div>
@@ -242,8 +240,8 @@
 
     <div class="tut active" id="tut-mobile">
       <ol>
-        <li><div><b>Entre no Discord</b><span>Use o botão do site e vá até o canal de downloads.</span></div></li>
-        <li><div><b>Baixe o executor pelo link oficial</b><span>Delta, Arceus ou Z4. Use só o link indicado no canal.</span></div></li>
+        <li><div><b>Baixe o executor</b><span>Toque em Download no executor que você quer e siga o link até o arquivo.</span></div></li>
+        <li><div><b>Instale o executor</b><span>Se o Android pedir permissão para instalar apps de fora, autorize só para o executor.</span></div></li>
         <li><div><b>Abra o Roblox e entre no jogo</b><span>Deixe o jogo carregar por completo antes de abrir o executor.</span></div></li>
         <li><div><b>Cole o script e execute</b><span>Cole o script no executor e toque em Execute.</span></div></li>
       </ol>
@@ -270,11 +268,10 @@
       <h2 class="title">Perguntas frequentes</h2>
     </div>
     <div class="faq">
-      <div class="faq-item fade"><button class="faq-q">Delta é com key? <span class="pm">+</span></button><div class="faq-a"><div>O Delta é com key. As informações para pegar a key estão no canal de downloads do Discord oficial.</div></div></div>
-      <div class="faq-item fade"><button class="faq-q">Onde baixo os executores? <span class="pm">+</span></button><div class="faq-a"><div>Todos ficam no nosso Discord oficial. Use o botão do site para entrar.</div></div></div>
+      <div class="faq-item fade"><button class="faq-q">Delta sem key é de graça? <span class="pm">+</span></button><div class="faq-a"><div>O Delta sem key é liberado pelo botão Download do próprio site. Siga o link até o fim para pegar o arquivo.</div></div></div>
+      <div class="faq-item fade"><button class="faq-q">Por que alguns botões dizem Download e outros levam ao Discord? <span class="pm">+</span></button><div class="faq-a"><div>Os executores com botão Download são as opções exclusivas do Fael Scripts. Os demais ficam no nosso Discord oficial.</div></div></div>
       <div class="faq-item fade"><button class="faq-q">Funciona no celular e no PC? <span class="pm">+</span></button><div class="faq-a"><div>Sim. Use os filtros Mobile e PC para ver os executores de cada plataforma.</div></div></div>
-      <div class="faq-item fade"><button class="faq-q">É seguro baixar de comentário? <span class="pm">+</span></button><div class="faq-a"><div>Não. Baixe sempre pelo Discord oficial, porque links de terceiros são o caminho mais comum para vírus.</div></div></div>
-      <div class="faq-item fade"><button class="faq-q">Preciso pagar? <span class="pm">+</span></button><div class="faq-a"><div>As informações sobre acesso ficam no Discord oficial, no canal de downloads.</div></div></div>
+      <div class="faq-item fade"><button class="faq-q">É seguro baixar de comentário? <span class="pm">+</span></button><div class="faq-a"><div>Não. Baixe sempre pelos botões do site ou pelo Discord oficial, porque links de terceiros são o caminho mais comum para vírus.</div></div></div>
     </div>
   </div>
 </section>
@@ -304,20 +301,23 @@
 /* ==========================================================
    EDITE AQUI - EXECUTORES
    plataforma: 'mobile' ou 'pc'
+   exclusivo: true = botão Download (link do encurtador) e aparece na aba Exclusivos
+              false = botão Pegar no Discord
    semKey: true (sem key) | false (com key) | null (não mostrar)
-   status: 'patched' para marcar, ou '' para não mostrar nada
-   link: cole seu encurtador aqui quando tiver
    ========================================================== */
-// EDITE AQUI - COLE SEU ENCURTADOR AQUI
+// EDITE AQUI - COLE SEU ENCURTADOR AQUI (exclusivos)
+const DISCORD = 'https://discord.gg/faelcommunityzx';
+
 const executores = [
-  { nome: 'Delta',      plataforma: 'mobile', semKey: false, status: '', link: 'https://discord.gg/faelcommunityzx' },
-  { nome: 'Arceus',     plataforma: 'mobile', semKey: null,  status: '', link: 'https://discord.gg/faelcommunityzx' },
-  { nome: 'Z4',         plataforma: 'mobile', semKey: null,  status: '', link: 'https://discord.gg/faelcommunityzx' },
-  { nome: 'Real Setup', plataforma: 'pc',     semKey: null,  status: '', link: 'https://discord.gg/faelcommunityzx' },
-  { nome: 'Madium',     plataforma: 'pc',     semKey: null,  status: '', link: 'https://discord.gg/faelcommunityzx' },
-  { nome: 'Velocity',   plataforma: 'pc',     semKey: null,  status: '', link: 'https://discord.gg/faelcommunityzx' },
-  { nome: 'Yub-x',      plataforma: 'pc',     semKey: null,  status: '', link: 'https://discord.gg/faelcommunityzx' },
-  { nome: 'Xeno',       plataforma: 'pc',     semKey: null,  status: '', link: 'https://discord.gg/faelcommunityzx' }
+  { nome: 'Delta Sem Key',       plataforma: 'mobile', exclusivo: true,  semKey: true,  link: 'https://work.ink/3dVH/delta-executor-sem-key-fael-community' },
+  { nome: 'Codex',               plataforma: 'mobile', exclusivo: true,  semKey: null,  link: 'https://work.ink/3dVH/codex-executor-para-android-atualizado' },
+  { nome: 'Z4 Executor 32 Bits', plataforma: 'mobile', exclusivo: true,  semKey: null,  link: 'https://work.ink/3dVH/z4-executor-32-bits' },
+  { nome: 'Arceus',              plataforma: 'mobile', exclusivo: false, semKey: null,  link: DISCORD },
+  { nome: 'Real Setup',          plataforma: 'pc',     exclusivo: false, semKey: null,  link: DISCORD },
+  { nome: 'Madium',              plataforma: 'pc',     exclusivo: false, semKey: null,  link: DISCORD },
+  { nome: 'Velocity',            plataforma: 'pc',     exclusivo: false, semKey: null,  link: DISCORD },
+  { nome: 'Yub-x',               plataforma: 'pc',     exclusivo: false, semKey: null,  link: DISCORD },
+  { nome: 'Xeno',                plataforma: 'pc',     exclusivo: false, semKey: null,  link: DISCORD }
 ];
 
 /* ================= HELPERS ================= */
@@ -331,7 +331,8 @@ let execF = 'todos', execQ = '';
 
 function execOk(e) {
   let ok = true;
-  if (execF === 'mobile' || execF === 'pc') ok = e.plataforma === execF;
+  if (execF === 'exclusivo') ok = e.exclusivo === true;
+  else if (execF === 'mobile' || execF === 'pc') ok = e.plataforma === execF;
   const q = execQ.trim().toLowerCase();
   if (q) ok = ok && e.nome.toLowerCase().includes(q);
   return ok;
@@ -340,18 +341,16 @@ function execOk(e) {
 function renderExec() {
   $('#execGrid').innerHTML = executores.map(e => `
     <article class="card ${execOk(e) ? '' : 'hidden'}">
-      <div class="card-top">
-        <div>
-          <div class="card-name">${esc(e.nome)}</div>
-          <div class="card-plat">${PLAT[e.plataforma]}</div>
-        </div>
+      <div>
+        <div class="card-name">${esc(e.nome)}</div>
+        <div class="card-plat">${PLAT[e.plataforma]}</div>
         <div class="tag-row">
+          ${e.exclusivo ? '<span class="tag solid">Exclusivo</span>' : ''}
           ${e.semKey === true ? '<span class="tag">Sem key</span>' : ''}
           ${e.semKey === false ? '<span class="tag">Com key</span>' : ''}
-          ${e.status === 'patched' ? '<span class="tag patched">Patched</span>' : ''}
         </div>
       </div>
-      <a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-white btn-block">Pegar no Discord</a>
+      <a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-white btn-block">${e.exclusivo ? 'Download' : 'Pegar no Discord'}</a>
     </article>`).join('');
   const n = executores.filter(execOk).length;
   $('#execCount').textContent = `${n} executor${n === 1 ? '' : 'es'}`;
@@ -417,3 +416,4 @@ $('#year').textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
+

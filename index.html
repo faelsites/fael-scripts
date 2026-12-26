@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Fael Scripts</title>
+<meta name="description" content="Fael Scripts: executores para Roblox. Downloads pelo Discord oficial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000;
+    --bg-2: #0A0A0A;
+    --card: #0D0D0D;
+    --border: #1A1A1A;
+    --white: #FFFFFF;
+    --w70: rgba(255,255,255,.7);
+    --w45: rgba(255,255,255,.45);
+    --discord: #5865F2;
+    --ease: cubic-bezier(.22,.61,.36,1);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html { scroll-behavior:smooth; scroll-padding-top:80px; }
+  body {
+    font-family:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background:var(--bg); color:var(--white); line-height:1.6;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  a { color:inherit; text-decoration:none; }
+  button { font:inherit; cursor:pointer; border:none; background:none; color:inherit; }
+  img { display:block; max-width:100%; }
+  .container { max-width:1100px; margin:0 auto; padding:0 24px; }
+  section { padding:100px 0; }
+  .head { margin-bottom:44px; }
+  .title { font-size:clamp(1.9rem, 4vw, 2.6rem); font-weight:700; letter-spacing:-.02em; line-height:1.15; }
+  .sub { color:var(--w70); margin-top:10px; font-size:1rem; }
+
+  /* BOTÕES */
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 24px; border-radius:999px; font-weight:600; font-size:14px; border:1px solid transparent; transition:opacity .2s, border-color .2s; white-space:nowrap; }
+  .btn:hover { opacity:.85; }
+  .btn-white { background:var(--white); color:#000; }
+  .btn-line { border-color:var(--border); color:var(--white); }
+  .btn-line:hover { border-color:var(--w45); opacity:1; }
+  .btn-discord { background:var(--discord); color:var(--white); }
+  .btn-sm { padding:9px 18px; font-size:13px; }
+  .btn-block { width:100%; }
+
+  /* EFEITO AO TOCAR OU SEGURAR */
+  .btn, .card, .fbtn, .tab, .faq-q, .menu-btn {
+    -webkit-touch-callout:none; -webkit-user-select:none; user-select:none;
+    transition:transform .15s var(--ease), opacity .15s, background .2s, border-color .2s;
+  }
+  .btn:active, .fbtn:active, .tab:active, .menu-btn:active { transform:scale(.96); opacity:.8; }
+  .card:active { transform:scale(.985); border-color:var(--w45); }
+  .faq-q:active { background:rgba(255,255,255,.03); }
+
+  /* LOGO */
+  .logo { display:flex; align-items:center; gap:10px; font-weight:700; font-size:16px; letter-spacing:-.01em; }
+  .logo-img { width:30px; height:30px; border-radius:8px; object-fit:cover; }
+  .logo-img.broken { display:none; }
+
+  /* NAVBAR */
+  .nav { position:fixed; top:0; left:0; right:0; z-index:100; border-bottom:1px solid transparent; transition:background .3s, border-color .3s; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+  .nav.scrolled { background:rgba(0,0,0,.8); border-bottom-color:var(--border); }
+  .nav-inner { height:64px; display:flex; align-items:center; justify-content:space-between; }
+  .nav-links { display:flex; align-items:center; gap:6px; }
+  .nav-links a { padding:8px 12px; font-size:14px; color:var(--w70); border-radius:8px; transition:color .2s; }
+  .nav-links a:hover { color:var(--white); }
+  .nav-links .btn { margin-left:10px; color:var(--white); }
+  .menu-btn { display:none; width:40px; height:40px; border:1px solid var(--border); border-radius:10px; position:relative; }
+  .menu-btn span { position:absolute; left:11px; right:11px; height:1.5px; background:var(--white); transition:transform .3s var(--ease), opacity .3s; }
+  .menu-btn span:nth-child(1) { top:13px; } .menu-btn span:nth-child(2) { top:19px; } .menu-btn span:nth-child(3) { top:25px; }
+  .menu-btn.open span:nth-child(1) { transform:translateY(6px) rotate(45deg); }
+  .menu-btn.open span:nth-child(2) { opacity:0; }
+  .menu-btn.open span:nth-child(3) { transform:translateY(-6px) rotate(-45deg); }
+
+  /* HERO */
+  .hero { padding:140px 0 90px; }
+  .hero-logo { width:72px; height:72px; border-radius:18px; margin-bottom:28px; }
+  .hero h1 { font-size:clamp(2.8rem, 7vw, 4.6rem); font-weight:700; letter-spacing:-.03em; line-height:1.05; }
+  .hero p { color:var(--w70); font-size:clamp(1rem, 2vw, 1.15rem); max-width:520px; margin:22px 0 36px; }
+  .hero-actions { display:flex; gap:12px; flex-wrap:wrap; }
+
+  /* EXECUTORES */
+  #executores { padding-top:40px; }
+  .tools { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; margin-bottom:28px; }
+  .search { position:relative; flex:1; min-width:220px; max-width:360px; }
+  .search input { width:100%; padding:12px 16px; border-radius:10px; background:var(--card); border:1px solid var(--border); color:var(--white); font:inherit; font-size:14px; outline:none; transition:border-color .2s; }
+  .search input::placeholder { color:var(--w45); }
+  .search input:focus { border-color:var(--w45); }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; }
+  .fbtn { padding:8px 14px; border-radius:999px; font-size:13px; font-weight:500; color:var(--w70); border:1px solid var(--border); transition:all .2s; }
+  .fbtn:hover { color:var(--white); }
+  .fbtn.active { background:var(--white); color:#000; border-color:var(--white); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:16px; transition:border-color .2s; }
+  .card:hover { border-color:var(--w45); }
+  .card.hidden { display:none; }
+  .card-top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .card-name { font-size:16px; font-weight:600; }
+  .card-plat { font-size:12px; color:var(--w45); margin-top:2px; }
+  .tag { font-size:11px; font-weight:600; padding:4px 9px; border-radius:6px; border:1px solid var(--border); color:var(--w70); white-space:nowrap; }
+  .tag.patched { color:#EF4444; border-color:rgba(239,68,68,.35); }
+  .tag-row { display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
+  .card .btn { margin-top:auto; }
+  .group-title { font-size:13px; font-weight:600; color:var(--w45); text-transform:uppercase; letter-spacing:.08em; margin:40px 0 16px; }
+  .count { font-size:13px; color:var(--w45); margin-bottom:18px; }
+  .empty { display:none; padding:40px; text-align:center; color:var(--w45); border:1px dashed var(--border); border-radius:14px; }
+  .empty.show { display:block; }
+
+  /* TUTORIAIS */
+  .alt { background:var(--bg-2); }
+  .tabs { display:flex; gap:8px; margin-bottom:30px; }
+  .tab { padding:9px 18px; border-radius:999px; font-size:14px; font-weight:500; color:var(--w70); border:1px solid var(--border); }
+  .tab.active { background:var(--white); color:#000; border-color:var(--white); }
+  .tut { display:none; max-width:680px; }
+  .tut.active { display:block; }
+  .tut ol { list-style:none; counter-reset:s; border-top:1px solid var(--border); }
+  .tut li { counter-increment:s; display:flex; gap:16px; padding:18px 0; border-bottom:1px solid var(--border); }
+  .tut li::before { content:counter(s); width:26px; height:26px; flex-shrink:0; border:1px solid var(--border); border-radius:50%; display:grid; place-items:center; font-size:12px; font-weight:600; color:var(--w70); }
+  .tut li b { display:block; font-size:15px; font-weight:600; margin-bottom:2px; }
+  .tut li span { font-size:14px; color:var(--w70); }
+  .tip { margin-top:24px; font-size:14px; color:var(--w70); padding:16px 18px; border:1px solid var(--border); border-radius:12px; }
+  .tip b { color:var(--white); }
+
+  /* FAQ */
+  .faq { max-width:680px; display:grid; gap:8px; }
+  .faq-item { border:1px solid var(--border); border-radius:12px; background:var(--card); }
+  .faq-q { width:100%; display:flex; justify-content:space-between; align-items:center; gap:14px; padding:18px 20px; text-align:left; font-size:15px; font-weight:500; }
+  .faq-q .pm { font-size:18px; color:var(--w45); transition:transform .3s var(--ease); line-height:1; }
+  .faq-item.open .pm { transform:rotate(45deg); }
+  .faq-a { max-height:0; overflow:hidden; transition:max-height .35s var(--ease); }
+  .faq-a div { padding:0 20px 18px; color:var(--w70); font-size:14px; }
+
+  /* FOOTER */
+  footer { border-top:1px solid var(--border); padding:48px 0 32px; }
+  .foot { display:flex; flex-wrap:wrap; justify-content:space-between; gap:24px; margin-bottom:32px; }
+  .foot-links { display:flex; gap:22px; flex-wrap:wrap; }
+  .foot-links a { font-size:14px; color:var(--w70); transition:color .2s; }
+  .foot-links a:hover { color:var(--white); }
+  .legal { font-size:12px; color:var(--w45); line-height:1.8; }
+
+  /* FADE */
+  .fade { opacity:0; transform:translateY(16px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
+  .fade.show { opacity:1; transform:none; }
+
+  /* RESPONSIVO */
+  @media (max-width:820px) {
+    .menu-btn { display:block; }
+    .nav-links { position:fixed; top:64px; left:12px; right:12px; flex-direction:column; align-items:stretch; background:#0A0A0A; border:1px solid var(--border); border-radius:14px; padding:10px; opacity:0; pointer-events:none; transform:translateY(-8px); transition:opacity .25s, transform .25s var(--ease); }
+    .nav-links.open { opacity:1; pointer-events:auto; transform:none; }
+    .nav-links a { padding:12px 14px; font-size:15px; }
+    .nav-links .btn { margin:6px 0 0; justify-content:center; }
+    section { padding:70px 0; }
+  }
+  @media (max-width:560px) {
+    .container { padding:0 20px; }
+    .hero { padding:110px 0 40px; }
+    #executores { padding-top:24px; }
+    .hero-actions .btn { flex:1; }
+    .grid { grid-template-columns:1fr; }
+    .tools { flex-direction:column; align-items:stretch; }
+    .search { max-width:none; }
+    .head { margin-bottom:30px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *, *::before, *::after { transition:none !important; }
+    .fade { opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#inicio" class="logo">
+      <img src="logo.png" alt="Fael Scripts" class="logo-img" onerror="this.classList.add('broken')"><!-- TROQUE logo.png PELA SUA LOGO -->
+      <span>FAEL SCRIPTS</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#executores">Executores</a>
+      <a href="#tutoriais">Tutoriais</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://discord.gg/faelcommunityzx" target="_blank" rel="noopener noreferrer" class="btn btn-discord btn-sm">Discord</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="inicio">
+  <div class="container fade">
+    <img src="logo.png" alt="" class="hero-logo" onerror="this.style.display='none'"><!-- TROQUE logo.png PELA SUA LOGO -->
+    <h1>Fael Scripts</h1>
+    <p>Executores para Roblox, com downloads direto pelo nosso Discord oficial.</p>
+    <div class="hero-actions">
+      <a href="https://discord.gg/faelcommunityzx" target="_blank" rel="noopener noreferrer" class="btn btn-discord">Entrar no Discord</a>
+      <a href="#executores" class="btn btn-line">Ver executores</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ EXECUTORES ============ -->
+<section id="executores">
+  <div class="container">
+    <div class="head fade">
+      <h2 class="title">Executores</h2>
+      <p class="sub">Clique em qualquer um para pegar no Discord oficial.</p>
+    </div>
+
+    <div class="tools fade">
+      <div class="search">
+        <input type="text" id="execSearch" placeholder="Buscar executor" autocomplete="off">
+      </div>
+      <div class="filters" id="execFilters">
+        <button class="fbtn active" data-f="todos">Todos</button>
+        <button class="fbtn" data-f="mobile">Mobile</button>
+        <button class="fbtn" data-f="pc">PC</button>
+      </div>
+    </div>
+
+    <div class="count" id="execCount"></div>
+    <div class="grid" id="execGrid"></div>
+    <div class="empty" id="execEmpty">Nenhum executor encontrado.</div>
+  </div>
+</section>
+
+<!-- ============ TUTORIAIS ============ -->
+<section class="alt" id="tutoriais">
+  <div class="container">
+    <div class="head fade">
+      <h2 class="title">Tutoriais</h2>
+      <p class="sub">Escolha sua plataforma e siga os passos na ordem.</p>
+    </div>
+
+    <div class="tabs fade" id="tutTabs">
+      <button class="tab active" data-t="mobile">Mobile</button>
+      <button class="tab" data-t="pc">PC</button>
+    </div>
+
+    <div class="tut active" id="tut-mobile">
+      <ol>
+        <li><div><b>Entre no Discord</b><span>Use o botão do site e vá até o canal de downloads.</span></div></li>
+        <li><div><b>Baixe o executor pelo link oficial</b><span>Delta, Arceus ou Z4. Use só o link indicado no canal.</span></div></li>
+        <li><div><b>Abra o Roblox e entre no jogo</b><span>Deixe o jogo carregar por completo antes de abrir o executor.</span></div></li>
+        <li><div><b>Cole o script e execute</b><span>Cole o script no executor e toque em Execute.</span></div></li>
+      </ol>
+      <div class="tip"><b>Não injeta?</b> Feche o Roblox, abra de novo e tente outra vez.</div>
+    </div>
+
+    <div class="tut" id="tut-pc">
+      <ol>
+        <li><div><b>Entre no Discord</b><span>Use o botão do site e vá até o canal de downloads para PC.</span></div></li>
+        <li><div><b>Baixe o executor pelo link oficial</b><span>Real Setup, Madium, Velocity, Yub-x ou Xeno. Use só o link do canal.</span></div></li>
+        <li><div><b>Libere o executor no antivírus</b><span>Alguns antivírus marcam executores por engano. Adicione a pasta às exceções.</span></div></li>
+        <li><div><b>Abra o Roblox e entre no jogo</b><span>Espere o jogo carregar por completo.</span></div></li>
+        <li><div><b>Injete, cole o script e execute</b><span>Abra o executor, clique em Inject, cole o script e clique em Execute.</span></div></li>
+      </ol>
+      <div class="tip"><b>Não aparece nada?</b> Reinicie o computador e o executor, e confira no Discord se ele está funcionando.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="container">
+    <div class="head fade">
+      <h2 class="title">Perguntas frequentes</h2>
+    </div>
+    <div class="faq">
+      <div class="faq-item fade"><button class="faq-q">Delta é com key? <span class="pm">+</span></button><div class="faq-a"><div>O Delta é com key. As informações para pegar a key estão no canal de downloads do Discord oficial.</div></div></div>
+      <div class="faq-item fade"><button class="faq-q">Onde baixo os executores? <span class="pm">+</span></button><div class="faq-a"><div>Todos ficam no nosso Discord oficial. Use o botão do site para entrar.</div></div></div>
+      <div class="faq-item fade"><button class="faq-q">Funciona no celular e no PC? <span class="pm">+</span></button><div class="faq-a"><div>Sim. Use os filtros Mobile e PC para ver os executores de cada plataforma.</div></div></div>
+      <div class="faq-item fade"><button class="faq-q">É seguro baixar de comentário? <span class="pm">+</span></button><div class="faq-a"><div>Não. Baixe sempre pelo Discord oficial, porque links de terceiros são o caminho mais comum para vírus.</div></div></div>
+      <div class="faq-item fade"><button class="faq-q">Preciso pagar? <span class="pm">+</span></button><div class="faq-a"><div>As informações sobre acesso ficam no Discord oficial, no canal de downloads.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="foot">
+      <a href="#inicio" class="logo">
+        <img src="logo.png" alt="Fael Scripts" class="logo-img" onerror="this.classList.add('broken')"><!-- TROQUE logo.png PELA SUA LOGO -->
+        <span>FAEL SCRIPTS</span>
+      </a>
+      <div class="foot-links">
+        <a href="#executores">Executores</a>
+        <a href="#tutoriais">Tutoriais</a>
+        <a href="https://discord.gg/faelcommunityzx" target="_blank" rel="noopener noreferrer">Discord</a>
+      </div>
+    </div>
+    <div class="legal">
+      Fael Scripts não é afiliado à Roblox Corporation. Roblox é marca registrada da Roblox Corporation.<br>
+      © <span id="year"></span> Fael Scripts
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ==========================================================
+   EDITE AQUI - EXECUTORES
+   plataforma: 'mobile' ou 'pc'
+   semKey: true (sem key) | false (com key) | null (não mostrar)
+   status: 'patched' para marcar, ou '' para não mostrar nada
+   link: cole seu encurtador aqui quando tiver
+   ========================================================== */
+// EDITE AQUI - COLE SEU ENCURTADOR AQUI
+const executores = [
+  { nome: 'Delta',      plataforma: 'mobile', semKey: false, status: '', link: 'https://discord.gg/faelcommunityzx' },
+  { nome: 'Arceus',     plataforma: 'mobile', semKey: null,  status: '', link: 'https://discord.gg/faelcommunityzx' },
+  { nome: 'Z4',         plataforma: 'mobile', semKey: null,  status: '', link: 'https://discord.gg/faelcommunityzx' },
+  { nome: 'Real Setup', plataforma: 'pc',     semKey: null,  status: '', link: 'https://discord.gg/faelcommunityzx' },
+  { nome: 'Madium',     plataforma: 'pc',     semKey: null,  status: '', link: 'https://discord.gg/faelcommunityzx' },
+  { nome: 'Velocity',   plataforma: 'pc',     semKey: null,  status: '', link: 'https://discord.gg/faelcommunityzx' },
+  { nome: 'Yub-x',      plataforma: 'pc',     semKey: null,  status: '', link: 'https://discord.gg/faelcommunityzx' },
+  { nome: 'Xeno',       plataforma: 'pc',     semKey: null,  status: '', link: 'https://discord.gg/faelcommunityzx' }
+];
+
+/* ================= HELPERS ================= */
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[ch]));
+const PLAT = { mobile: 'Mobile', pc: 'PC' };
+
+/* ================= EXECUTORES ================= */
+let execF = 'todos', execQ = '';
+
+function execOk(e) {
+  let ok = true;
+  if (execF === 'mobile' || execF === 'pc') ok = e.plataforma === execF;
+  const q = execQ.trim().toLowerCase();
+  if (q) ok = ok && e.nome.toLowerCase().includes(q);
+  return ok;
+}
+
+function renderExec() {
+  $('#execGrid').innerHTML = executores.map(e => `
+    <article class="card ${execOk(e) ? '' : 'hidden'}">
+      <div class="card-top">
+        <div>
+          <div class="card-name">${esc(e.nome)}</div>
+          <div class="card-plat">${PLAT[e.plataforma]}</div>
+        </div>
+        <div class="tag-row">
+          ${e.semKey === true ? '<span class="tag">Sem key</span>' : ''}
+          ${e.semKey === false ? '<span class="tag">Com key</span>' : ''}
+          ${e.status === 'patched' ? '<span class="tag patched">Patched</span>' : ''}
+        </div>
+      </div>
+      <a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-white btn-block">Pegar no Discord</a>
+    </article>`).join('');
+  const n = executores.filter(execOk).length;
+  $('#execCount').textContent = `${n} executor${n === 1 ? '' : 'es'}`;
+  $('#execEmpty').classList.toggle('show', n === 0);
+}
+
+/* ================= FILTROS E PESQUISA ================= */
+$('#execFilters').addEventListener('click', e => {
+  const b = e.target.closest('.fbtn');
+  if (!b) return;
+  $$('#execFilters .fbtn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  execF = b.dataset.f;
+  renderExec();
+});
+$('#execSearch').addEventListener('input', e => { execQ = e.target.value; renderExec(); });
+
+/* ================= ABAS DE TUTORIAL ================= */
+$('#tutTabs').addEventListener('click', e => {
+  const b = e.target.closest('.tab');
+  if (!b) return;
+  $$('#tutTabs .tab').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  $$('.tut').forEach(t => t.classList.remove('active'));
+  $('#tut-' + b.dataset.t).classList.add('active');
+});
+
+/* ================= FAQ ================= */
+$$('.faq-item').forEach(item => {
+  const q = $('.faq-q', item), a = $('.faq-a', item);
+  q.addEventListener('click', () => {
+    const open = item.classList.toggle('open');
+    a.style.maxHeight = open ? a.scrollHeight + 'px' : '0px';
+  });
+});
+
+/* ================= MENU MOBILE ================= */
+const menuBtn = $('#menuBtn'), navLinks = $('#navLinks');
+menuBtn.addEventListener('click', () => {
+  menuBtn.classList.toggle('open', navLinks.classList.toggle('open'));
+});
+$$('#navLinks a').forEach(a => a.addEventListener('click', () => {
+  navLinks.classList.remove('open');
+  menuBtn.classList.remove('open');
+}));
+
+/* ================= NAVBAR AO ROLAR ================= */
+window.addEventListener('scroll', () => {
+  $('#nav').classList.toggle('scrolled', window.scrollY > 20);
+}, { passive: true });
+
+/* ================= FADE AO ROLAR ================= */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('show'); io.unobserve(en.target); }
+  });
+}, { threshold: 0.1 });
+$$('.fade').forEach(el => io.observe(el));
+
+/* ================= INIT ================= */
+renderExec();
+$('#year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
